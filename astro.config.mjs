@@ -16,7 +16,7 @@ export default defineConfig({
           plugins: [
               starlightOpenAPI([
                   {
-                      base: 'docs',
+                      base: 'petstore',
                       schema: './src/schemas/petstore.json',
                   },
               ]),

@@ -6,7 +6,10 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "postbuild": "cp dist/api/.assetsignore dist/",
+    "preview": "wrangler dev",
+    "predeploy": "astro build && cp dist/api/.assetsignore dist/",
+    "deploy": "wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
