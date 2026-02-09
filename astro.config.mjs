@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 import cloudflare from '@astrojs/cloudflare';
+import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi'
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,18 +11,14 @@ export default defineConfig({
       starlight({
           title: 'My Docs',
           social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-          sidebar: [
-              {
-                  label: 'Guides',
-                  items: [
-                      // Each item here is one entry in the navigation menu.
-                      { label: 'Example Guide', slug: 'guides/example' },
-                  ],
-              },
-              {
-                  label: 'Reference',
-                  autogenerate: { directory: 'reference' },
-              },
+          sidebar: openAPISidebarGroups,
+          plugins: [
+              starlightOpenAPI([
+                  {
+                      base: 'api',
+                      schema: './src/schemas/petstore.json',
+                  },
+              ]),
           ],
       }),
 	],
