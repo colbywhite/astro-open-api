@@ -7,6 +7,7 @@ import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi'
 
 // https://astro.build/config
 export default defineConfig({
+  base: 'api',
   integrations: [
       starlight({
           title: 'My Docs',
@@ -15,7 +16,7 @@ export default defineConfig({
           plugins: [
               starlightOpenAPI([
                   {
-                      base: 'api',
+                      base: 'docs',
                       schema: './src/schemas/petstore.json',
                   },
               ]),
